@@ -13,6 +13,7 @@ Commit the generated files in site/ too: GitHub Pages serves that folder.
 from __future__ import annotations
 
 import html
+import re
 import sys
 from pathlib import Path
 
@@ -24,6 +25,16 @@ SRC = ROOT / "site-src" / "pages"
 OUT = ROOT / "site"
 SITE = "https://kunji.iamsuraj.me/"
 REPO = "https://github.com/testwithsuraj/kunji"
+VERSION = re.search(r'__version__ = "([^"]+)"',
+                    (ROOT / "src" / "kunji" / "__init__.py").read_text()).group(1)
+# Announcement bar on every page, linked to this version's changelog entry. Update the text when
+# a release is worth announcing; set it to "" to hide the bar.
+ANNOUNCE = {
+    "en": ("New in kunji {v}: 16 more providers, encrypted chats, a command palette and signed "
+           "releases.", "What's new", "Dismiss"),
+    "hi": ("kunji {v} में नया: 16 और प्रोवाइडर, एन्क्रिप्टेड चैट, कमांड पैलेट और साइन की हुई रिलीज़।",
+           "क्या नया है", "बंद करें"),
+}
 
 PAGES = {
     # page: (file name, nav key)
@@ -90,8 +101,21 @@ THEME_SCRIPT = (
     "<script>(function(){var t;try{t=localStorage.getItem('starlight-theme')}catch(e){}"
     "var d=t==='dark'||((!t||t==='auto')&&window.matchMedia&&"
     "matchMedia('(prefers-color-scheme: dark)').matches);"
-    "document.documentElement.dataset.theme=d?'dark':'light'})();</script>"
+    "document.documentElement.dataset.theme=d?'dark':'light';"
+    "try{if(localStorage.getItem('kunji-announce')===document.documentElement.dataset.v)"
+    "document.documentElement.dataset.announce='off'}catch(e){}})();</script>"
 )
+
+
+def announce_bar(lang: str, root: str) -> str:
+    text, link, close = ANNOUNCE[lang]
+    if not text:
+        return ""
+    return (f'<div class="announce" role="region" aria-label="{html.escape(link)}"><div class="wrap">'
+            f'<p>{html.escape(text.format(v=VERSION))} '
+            f'<a href="{root}changelog/#{VERSION}">{html.escape(link)} →</a></p>'
+            f'<button class="announce-close" type="button" aria-label="{html.escape(close)}">×</button>'
+            f'</div></div>')
 
 
 def url(page: str, lang: str) -> str:
@@ -174,7 +198,7 @@ def layout(page: str, lang: str, body: str) -> str:
     og_locale = "hi_IN" if lang == "hi" else "en_US"
 
     return f"""<!doctype html>
-<html lang="{lang}" data-theme="light">
+<html lang="{lang}" data-theme="light" data-v="{VERSION}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -201,6 +225,7 @@ def layout(page: str, lang: str, body: str) -> str:
 </head>
 <body>
 <a class="skip" href="#main">{t["skip"]}</a>
+{announce_bar(lang, "/" if page in ROOTED else up)}
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="{base_path if page in ROOTED else home}" aria-label="kunji home">{LOGO}kunji</a>

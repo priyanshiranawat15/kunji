@@ -19,6 +19,14 @@
     });
   });
 
+  // Announcement bar: hidden for good once closed, until the next version ----------
+  document.querySelectorAll(".announce-close").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      root.dataset.announce = "off";
+      try { localStorage.setItem("kunji-announce", root.dataset.v || ""); } catch (e) {}
+    });
+  });
+
   // Header: shadow line when scrolled, mobile menu --------------------------------
   var header = document.querySelector(".site-header");
   if (header) {

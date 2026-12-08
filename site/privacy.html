@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-v="0.1.5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,11 +21,12 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>(function(){var t;try{t=localStorage.getItem('starlight-theme')}catch(e){}var d=t==='dark'||((!t||t==='auto')&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light'})();</script>
+<script>(function(){var t;try{t=localStorage.getItem('starlight-theme')}catch(e){}var d=t==='dark'||((!t||t==='auto')&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';try{if(localStorage.getItem('kunji-announce')===document.documentElement.dataset.v)document.documentElement.dataset.announce='off'}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="announce" role="region" aria-label="What&#x27;s new"><div class="wrap"><p>New in kunji 0.1.5: 16 more providers, encrypted chats, a command palette and signed releases. <a href="changelog/#0.1.5">What&#x27;s new →</a></p><button class="announce-close" type="button" aria-label="Dismiss">×</button></div></div>
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="./" aria-label="kunji home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14201A"/><circle cx="11" cy="16" r="5" fill="none" stroke="#3DDC84" stroke-width="3"/><path d="M16 16h11M22 16v4M26 16v3" stroke="#3DDC84" stroke-width="3" stroke-linecap="round"/></svg>kunji</a>
